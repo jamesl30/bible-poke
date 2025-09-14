@@ -1,8 +1,8 @@
-# MCP Server Template
+# Bible & Prayer MCP Server
 
-A minimal [FastMCP](https://github.com/jlowin/fastmcp) server template for Render deployment with streamable HTTP transport.
+A [FastMCP](https://github.com/jamesl30/bible-poke) server providing Bible verses, prayer reminders, and spiritual guidance tools for daily devotions and faith support.
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/InteractionCo/mcp-server-template)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jamesl30/bible-poke)
 
 ## Local Development
 
@@ -12,9 +12,9 @@ Fork the repo, then run:
 
 ```bash
 git clone <your-repo-url>
-cd mcp-server-template
-conda create -n mcp-server python=3.13
-conda activate mcp-server
+cd bible-poke
+conda create -n bible-mcp python=3.13
+conda activate bible-mcp
 pip install -r requirements.txt
 ```
 
@@ -50,17 +50,32 @@ If you run into persistent issues of poke not calling the right MCP (e.g. after 
 We're working hard on improving the integration use of Poke :)
 
 
+## Available Tools
+
+This MCP server provides 5 spiritual guidance tools:
+
+1. **`get_daily_passage()`** - Get a daily Bible verse for reading and reflection
+2. **`get_comfort_verse(situation)`** - Get comforting verses for difficult times (illness, grief, etc.)
+3. **`create_bible_reminder(frequency)`** - Set up Bible reading reminders (daily, weekly, morning, evening)
+4. **`create_prayer_reminder(time_of_day)`** - Configure prayer reminders (morning, evening, multiple, mealtime)
+5. **`get_prayer_suggestions(focus_area)`** - Get prayer topic suggestions (gratitude, guidance, others, general)
+
+## Features
+
+- **Bible API Integration**: Uses bible-api.com for live verse retrieval
+- **Multiple Translations**: Supports KJV, NIV, ESV, and other translations
+- **Curated Content**: Carefully selected daily passages and comfort verses
+- **Comfort Verses**: Curated verses for times of difficulty and illness
+- **Prayer Guidance**: Structured prayer reminders and topic suggestions
+- **Rate Limit Compliant**: Respects API limits with error handling
+
 ## Customization
 
-Add more tools by decorating functions with `@mcp.tool`:
+Add more spiritual tools by decorating functions with `@mcp.tool`:
 
 ```python
-@mcp.tool
-def calculate(x: float, y: float, operation: str) -> float:
-    """Perform basic arithmetic operations."""
-    if operation == "add":
-        return x + y
-    elif operation == "multiply":
-        return x * y
-    # ...
+@mcp.tool(description="Get verses about a specific topic")
+def get_topic_verses(topic: str) -> dict:
+    # Your implementation here
+    return {"topic": topic, "verses": verses}
 ```
