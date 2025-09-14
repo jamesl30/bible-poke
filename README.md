@@ -1,8 +1,8 @@
 # Bible & Prayer MCP Server
 
-A [FastMCP](https://github.com/jamesl30/bible-poke) server providing Bible verses, prayer reminders, and spiritual guidance tools for daily devotions and faith support.
+A [FastMCP](https://github.com/jamesl30/bible-MCP-server) server providing Bible verses, prayer reminders, and spiritual guidance tools for daily devotions and faith support.
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jamesl30/bible-poke)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jamesl30/bible-MCP-server)
 
 ## Local Development
 
@@ -12,7 +12,7 @@ Fork the repo, then run:
 
 ```bash
 git clone <your-repo-url>
-cd bible-poke
+cd bible-MCP-server
 conda create -n bible-mcp python=3.13
 conda activate bible-mcp
 pip install -r requirements.txt
